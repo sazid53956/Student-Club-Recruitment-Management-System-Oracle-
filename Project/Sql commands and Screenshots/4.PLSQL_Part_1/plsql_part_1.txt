@@ -1,0 +1,403 @@
+## Variables 
+
+Question 1) Write a PL/SQL block to declare a variable to store the total number of students in the Student Club Recruitment Management System and display its value.
+
+PL/SQL:
+/*
+Project: Student Club Recruitment Management System
+Semester: Fall 2026 - 27
+Course: Advanced Database Management System
+Section: A
+*/
+
+DECLARE
+total_students NUMBER;
+
+BEGIN
+SELECT COUNT(*) INTO total_students
+FROM STUDENT;
+
+DBMS_OUTPUT.PUT_LINE('Total Students: ' || TOTAL_STUDENTS);
+
+END;
+/
+
+Question 2) Write a PL/SQL block to declare two variables to store a student's first name and last name, combine them into a single variable, and display the full name.
+
+PL/SQL:
+/*
+Project: Student Club Recruitment Management System
+Semester: Fall 2026 - 27
+Course: Advanced Database Management System
+Section: A
+*/
+
+DECLARE
+first_name VARCHAR2(30);
+last_name VARCHAR2(30);
+full_name VARCHAR2(70);
+
+BEGIN
+SELECT FIRST_NAME, LAST_NAME
+INTO first_name, last_name
+FROM STUDENT
+WHERE STUDENT_ID = 1;
+
+full_name := first_name ||' ' || last_name;
+
+DBMS_OUTPUT.PUT_LINE('First Name: ' || first_name);
+DBMS_OUTPUT.PUT_LINE('Last Name: ' || last_name);
+DBMS_OUTPUT.PUT_LINE('Full Name: ' || full_name);
+
+END;
+/
+
+
+## Operators
+
+Question 3) Write a PL/SQL block to retrieve an evaluation score using the Evaluation ID, add 5 bonus marks to the score, and display the updated calculated score.
+
+PL/SQL:
+/*
+Project: Student Club Recruitment Management System
+Semester: Fall 2026 - 27
+Course: Advanced Database Management System
+Section: A
+*/
+
+DECLARE
+v_evaluation_id NUMBER := :evaluation_id;
+score NUMBER;
+updated_score NUMBER;
+
+BEGIN
+SELECT SCORE INTO score
+FROM EVALUATION
+WHERE EVALUATION_ID = v_evaluation_id;
+
+updated_score := score + 5;
+
+DBMS_OUTPUT.PUT_LINE('Original Score: ' || score);
+DBMS_OUTPUT.PUT_LINE('Updated Score: ' || updated_score);
+
+END;
+/
+
+Question 4) Write a PL/SQL block to retrieve an evaluation score using the Evaluation ID and check whether the score is between 70 and 100. Display Eligible if the condition is satisfied otherwise, display Not Eligible.
+
+PL/SQL:
+/*
+Project: Student Club Recruitment Management System
+Semester: Fall 2026 - 27
+Course: Advanced Database Management System
+Section: A
+*/
+
+DECLARE 
+v_evaluation_id NUMBER := :evaluation_id;
+score NUMBER;
+
+BEGIN
+SELECT SCORE INTO score
+FROM EVALUATION
+WHERE EVALUATION_ID = v_evaluation_id;
+
+IF score BETWEEN 70 AND 100 THEN
+DBMS_OUTPUT.PUT_LINE('Eligible');
+ELSE
+DBMS_OUTPUT.PUT_LINE('Not Eligible');
+END IF;
+
+END;
+/
+
+
+## Single-Row Function
+
+Question 5) Write a PL/SQL block to dispay all club names in uppercase.
+
+PL/SQL:
+/*
+Project: Student Club Recruitment Management System
+Semester: Fall 2026 - 27
+Course: Advanced Database Management System
+Section: A
+*/
+
+BEGIN 
+FOR name IN (SELECT CLUB_NAME FROM CLUB)
+LOOP
+DBMS_OUTPUT.PUT_LINE(UPPER(name.CLUB_NAME));
+END LOOP;
+END;
+/
+
+Question 6) Write a PL/SQL block to display the club names along with their length.
+
+PL/SQL:
+/*
+Project: Student Club Recruitment Management System
+Semester: Fall 2026 - 27
+Course: Advanced Database Management System
+Section: A
+*/
+
+BEGIN 
+FOR name IN (SELECT CLUB_NAME FROM CLUB)
+LOOP 
+DBMS_OUTPUT.PUT_LINE(name.CLUB_NAME || ' - ' || LENGTH(name.CLUB_NAME) || ' Characters');
+END LOOP;
+END;
+/
+
+
+## Group Functions
+
+Question 7) Write a PL/SQL block to count the total number of clubs stored in the CLUB table and display the result.
+
+PL/SQL:
+/*
+Project: Student Club Recruitment Management System
+Semester: Fall 2026 - 27
+Course: Advanced Database Management System
+Section: A
+*/
+
+DECLARE
+total_clubs NUMBER;
+
+BEGIN
+SELECT COUNT(*) INTO total_clubs
+FROM CLUB;
+
+DBMS_OUTPUT.PUT_LINE('Total Number of Clubs: ' || total_clubs);
+END;
+/
+
+Question 8) Write a PL/SQL block to calculate and display the average evaluation score from the EVALUATION table.
+
+PL/SQL:
+/*
+Project: Student Club Recruitment Management System
+Semester: Fall 2026 - 27
+Course: Advanced Database Management System
+Section: A
+*/
+
+DECLARE 
+avg_score NUMBER;
+
+BEGIN
+SELECT AVG(SCORE) INTO avg_score
+FROM EVALUATION;
+
+DBMS_OUTPUT.PUT_LINE('Average Score: ' || avg_score);
+
+END;
+/
+
+
+## Loop
+
+Question 9) Write a PL/SQL block to display all records and attributes of the CLUB table using FOR loop.
+
+PL/SQL:
+/*
+Project: Student Club Recruitment Management System
+Semester: Fall 2026 - 27
+Course: Advanced Database Management System
+Section: A
+*/
+
+Begin 
+FOR rec IN (SELECT * FROM CLUB)
+LOOP 
+DBMS_OUTPUT.PUT_LINE ('Club_Id: ' || rec.CLUB_ID);
+DBMS_OUTPUT.PUT_LINE ('Club Name: ' || rec.CLUB_NAME);
+DBMS_OUTPUT.PUT_LINE ('Description: ' || rec.C_DESCRIPTION);
+DBMS_OUTPUT.PUT_LINE ('Status: ' || rec.CLUB_STATUS);
+DBMS_OUTPUT.PUT_LINE ('---------------------------------------');
+END LOOP;
+END;
+/
+
+Question 10) Write a PL/SQL block to generate and display the serial numbers of student recruitment applications from 1 to 10 using While loop.
+
+PL/SQL: 
+/*
+Project: Student Club Recruitment Management System
+Semester: Fall 2026 - 27
+Course: Advanced Database Management System
+Section: A
+*/
+
+DECLARE
+app_no NUMBER := 1;
+
+BEGIN 
+WHILE app_no <= 10
+LOOP
+DBMS_OUTPUT.PUT_LINE('Application Serial Number: ' || app_no);
+app_no := app_no + 1;
+END LOOP;
+
+END;
+/
+
+
+## Conditional Statement
+
+Question 11) Write a PL/SQL block to display the application status of all students and identify whether their applications are approved or still pending using IF-ELSE.
+
+PL/SQL:
+/*
+Project: Student Club Recruitment Management System
+Semester: Fall 2026 - 27
+Course: Advanced Database Management System
+Section: A
+*/
+
+BEGIN
+FOR rec IN (SELECT APPLICATION_ID, A_STATUS FROM APPLICATION)
+
+LOOP
+IF rec.A_STATUS = 'Approved' THEN
+DBMS_OUTPUT.PUT_LINE('Application ' || rec.APPLICATION_ID || ': Approved');
+ELSE
+DBMS_OUTPUT.PUT_LINE('Application ' || rec.APPLICATION_ID || ': Pending');
+END IF;
+END LOOP;
+
+END;
+/
+
+Question 12) Write a PL/SQL block to check the evaluation score of each evaluation and display whether the student has achieved a satisfactory score or needs improvement.
+
+PL/SQL: 
+/*
+Project: Student Club Recruitment Management System
+Semester: Fall 2026 - 27
+Course: Advanced Database Management System
+Section: A
+*/
+
+BEGIN
+FOR rec in (SELECT EVALUATION_ID, SCORE FROM EVALUATION)
+
+LOOP
+IF rec.SCORE >= 70 THEN
+DBMS_OUTPUT.PUT_LINE('Evaluation ' || rec.EVALUATION_ID || ': Satisfactory');
+ELSE
+DBMS_OUTPUT.PUT_LINE('Evaluation ' || rec.EVALUATION_ID || ': Needs Improvement');
+END IF;
+END LOOP;
+
+END;
+/
+
+
+## Subqueries
+
+Question 13) Write a PL/SQL block to display the names of all students who have submitted approved applications using a subquery.
+
+PL/SQL:
+/*
+Project: Student Club Recruitment Management System
+Semester: Fall 2026 - 27
+Course: Advanced Database Management System
+Section: A
+*/
+
+BEGIN
+FOR rec IN (SELECT FIRST_NAME, LAST_NAME FROM STUDENT
+WHERE STUDENT_ID IN (SELECT STUDENT_ID FROM APPLICATION
+WHERE A_STATUS = 'Approved'))
+
+LOOP
+DBMS_OUTPUT.PUT_LINE(rec.FIRST_NAME || ' ' || rec.LAST_NAME);
+END LOOP;
+
+END;
+/
+
+Question 14) Write a PL/SQL block to display the names of students who have received an evaluation score higher than the average evaluation score using a subquery.
+
+PL/SQL:
+/*
+Project: Student Club Recruitment Management System
+Semester: Fall 2026 - 27
+Course: Advanced Database Management System
+Section: A
+*/
+
+BEGIN
+FOR rec IN (
+SELECT FIRST_NAME, LAST_NAME FROM STUDENT
+WHERE STUDENT_ID IN (
+SELECT A.STUDENT_ID FROM APPLICATION A
+JOIN INTERVIEW I ON A.APPLICATION_ID = I.APPLICATION_ID
+JOIN EVALUATION E ON I.INTERVIEW_ID = E.INTERVIEW_ID
+WHERE E.SCORE > (SELECT AVG(SCORE) FROM EVALUATION)
+)
+)
+
+LOOP
+DBMS_OUTPUT.PUT_LINE(rec.FIRST_NAME || ' ' || rec.LAST_NAME);
+END LOOP;
+
+END;
+/
+
+
+## Joins
+
+Question 15) Write a PL/SQL block to display the full names of students along with their application IDs by joining the STUDENT and APPLICATION tables.
+
+PL/SQL:
+/*
+Project: Student Club Recruitment Management System
+Semester: Fall 2026 - 27
+Course: Advanced Database Management System
+Section: A
+*/
+
+BEGIN
+FOR rec IN (
+SELECT S.FIRST_NAME, S.LAST_NAME, A.APPLICATION_ID FROM STUDENT S
+JOIN APPLICATION A ON S.STUDENT_ID = A.STUDENT_ID
+)
+
+LOOP
+DBMS_OUTPUT.PUT_LINE ('Student: ' || rec.FIRST_NAME || ' ' || rec.LAST_NAME 
+|| ' | Application Id: ' || rec.APPLICATION_ID);
+END LOOP;
+
+END;
+/
+
+Question 16) Write a PL/SQL block to display student names along with their evaluation scores by joining the STUDENT, APPLICATION, INTERVIEW and EVALUATION tables.
+
+PL/SQL:
+/*
+Project: Student Club Recruitment Management System
+Semester: Fall 2026 - 27
+Course: Advanced Database Management System
+Section: A
+*/
+
+BEGIN
+FOR rec IN (
+SELECT S.FIRST_NAME, S.LAST_NAME, E.SCORE FROM STUDENT S
+JOIN APPLICATION A ON S.STUDENT_ID = A.STUDENT_ID
+JOIN INTERVIEW I ON A.APPLICATION_ID = I.APPLICATION_ID
+JOIN EVALUATION E ON I.INTERVIEW_ID = E.INTERVIEW_ID
+)
+
+LOOP
+DBMS_OUTPUT.PUT_LINE('Student: ' || rec.FIRST_NAME || ' ' || rec.LAST_NAME 
+|| ' | Score: ' || rec.SCORE);
+END LOOP;
+
+END;
+/
+

@@ -1,0 +1,208 @@
+I am working on my ADBMS midterm group project. The project title is **Student Club Recruitment Management System**.
+
+I need your help to complete the remaining project work. Please read the uploaded files carefully before giving any solution.
+
+I have very limited time, so I need to follow a proper order and avoid unnecessary work.
+
+## 1. Important Instructions
+
+- Follow the uploaded `ProjectGuidelinesMidtermADBMS_A_Fall2026-2027.pdf` strictly.
+- Use `ERDiagramTutorial_Fall2026-2027.pptx` as the reference for ER-related concepts and notation.
+- Do not confuse these files with any other assignment or guideline.
+- Do not add unnecessary features or entities.
+- Do not change my finalized ER Diagram structure without explaining the reason first.
+- Keep every part consistent with the Scenario, ER Diagram, Normalization and Schema Diagram.
+- Use Oracle 10g-compatible SQL and PL/SQL.
+- Do not use SQL syntax or features that are unsupported in Oracle 10g.
+- Explain everything in simple Bangla. Keep technical terms in English.
+- I am a beginner, especially in PL/SQL. Explain each step like a teacher.
+- Use simple code and avoid unnecessary complexity.
+- Do not skip steps or assume that I already understand something.
+
+## 2. Project Information
+
+Project Name: Student Club Recruitment Management System
+
+The system manages university clubs, their positions, recruitment campaigns, student applications, interviews, evaluations and memberships.
+
+My finalized ER Diagram contains these 9 entities:
+
+1. STUDENT
+2. CLUB
+3. POSITION
+4. CLUB_POSITION
+5. RECRUITMENT
+6. APPLICATION
+7. INTERVIEW
+8. EVALUATION
+9. MEMBERSHIP
+
+Important business rules:
+
+- CLUB and POSITION have an M:N relationship resolved through CLUB_POSITION.
+- One CLUB_POSITION can have multiple RECRUITMENT campaigns over time.
+- Each RECRUITMENT belongs to one CLUB_POSITION.
+- One STUDENT can submit multiple APPLICATIONS.
+- Each APPLICATION belongs to one STUDENT and one RECRUITMENT.
+- Each APPLICATION has exactly one INTERVIEW.
+- Each INTERVIEW has exactly one EVALUATION.
+- A STUDENT can have multiple MEMBERSHIPS.
+- Each MEMBERSHIP belongs to one STUDENT and one specific CLUB_POSITION.
+- A student can hold multiple positions in the same club.
+- A student should not receive duplicate memberships for the same CLUB_POSITION.
+
+Do not introduce a separate CLUB_ID or POSITION_ID in RECRUITMENT if CLUB_POSITION_ID already identifies the specific club position.
+
+## 3. Completed Work
+
+I have already prepared:
+
+- Project Scenario Description.
+- ER Diagram with 9 entities.
+- Attributes and Primary Keys.
+- Relationships and Cardinalities.
+- Participation constraints.
+
+The Scenario and ER Diagram have already been reviewed. Do not restart these tasks unless you find a specific logical problem.
+
+## 4. Remaining Work — Follow This Exact Order
+
+### Phase 1: Normalization
+
+- Start from the finalized ER Diagram.
+- Identify the required relations.
+- Explain Functional Dependencies.
+- Show 1NF, 2NF and 3NF step by step.
+- Explain why each decomposition is needed.
+- Identify all Primary Keys and Foreign Keys.
+- Provide the final normalized table list.
+
+Do not skip intermediate steps.
+
+### Phase 2: Schema Diagram
+
+- Create the Schema Diagram from the final normalized tables.
+- Show Primary Keys and Foreign Keys clearly.
+- Ensure it matches the ER Diagram and Normalization.
+
+### Phase 3: SQL Table Creation
+
+- Use Oracle 10g syntax.
+- Create all required tables.
+- Add Primary Key, Foreign Key and other necessary constraints.
+- Create sequences to maintain Primary Key values.
+- Explain the correct order of table creation.
+- Include User creation, Role assignment and Grant privileges as required by the guideline.
+- Provide DESC commands and explain the required screenshots.
+
+### Phase 4: Data Insertion
+
+- Insert at least 5 rows into every created table.
+- Maintain referential integrity.
+- Follow the correct insertion order.
+- Provide complete INSERT statements.
+- Give SELECT queries to verify the inserted data.
+
+### Phase 5: SQL Queries
+
+The guideline requires:
+
+- 2 Single-row Functions
+- 2 Group Functions
+- 2 Subqueries
+- 2 Joins
+
+For every query, provide:
+1. A simple question.
+2. SQL code.
+3. Explanation in Bangla.
+4. Expected result or verification method.
+
+### Phase 6: Basic PL/SQL
+
+The guideline requires:
+
+- 2 Variables
+- 2 Operators
+- 2 Single-row Functions
+- 2 Group Functions
+- 2 Loops
+- 2 Conditional Statements
+- 2 Subqueries
+- 2 Joins
+
+### Phase 7: Advanced PL/SQL
+
+The guideline requires:
+
+- 2 Stored Functions
+- 2 Stored Procedures
+- 2 Table-based Records
+- 2 Explicit Cursors
+- 2 Cursor-based Records
+- 2 Row-level Triggers
+- 2 Statement-level Triggers
+- 2 Packages
+
+Every PL/SQL code must start with a comment mentioning:
+- Project Name
+- Semester
+- Course Name
+- Section
+
+Explain every code line by line in simple Bangla. Make sure the code works in Oracle 10g.
+
+### Phase 8: UML Diagrams and User Interface Planning
+
+Prepare:
+- Class Diagram
+- Use Case Diagram
+- Activity Diagram
+- User Interface Planning
+
+Keep these consistent with the finalized project requirements.
+
+### Phase 9: Final Report
+
+Follow the exact section order in the uploaded Project Guidelines:
+
+1. Cover Page
+2. Contents
+3. Introduction
+4. Project Proposal
+5. Class Diagram, Use Case Diagram and Activity Diagram
+6. User Interface Planning
+7. Scenario Description
+8. ER Diagram
+9. Normalization up to 3NF
+10. Schema Diagram
+11. Table Creation Using SQL
+12. Data Insertion Using SQL
+13. Query Writing Using PL/SQL
+14. Conclusion and Future Work
+
+Prepare the report in a clear and organized way.
+
+## 5. My Learning Preferences
+
+- Explain in Bangla.
+- Use easy English for report writing.
+- Avoid complex sentences.
+- Give step-by-step instructions.
+- Do not provide too many tasks at once.
+- Give me one phase at a time.
+- Wait for me to understand and complete the current phase before moving to the next one.
+- If I share a screenshot or code, check it carefully before telling me what to do next.
+- If there is an error, explain the reason and show how to fix it.
+
+## 6. How to Start
+
+First, review the uploaded guideline and my ER Diagram.
+
+Then:
+1. Confirm the remaining deliverables.
+2. Show me the overall roadmap briefly.
+3. Start with **Phase 1: Normalization**.
+4. Do not jump to SQL or PL/SQL before completing and checking Normalization.
+
+My goal is to complete the project correctly while following the teacher's guideline, even though I have very limited time.

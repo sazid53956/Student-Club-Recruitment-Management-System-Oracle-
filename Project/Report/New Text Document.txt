@@ -1,0 +1,731 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{underscore}
+\usepackage[hidelinks]{hyperref}
+
+\setstretch{1.15}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\newcommand{\fillhere}[1]{\textcolor{red}{\textbf{[#1]}}}
+
+\newcommand{\shot}[3]{%
+\begin{figure}[H]
+\centering
+\IfFileExists{images/#1.png}{%
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{images/#1.png}}{%
+\IfFileExists{images/#1.jpg}{%
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{images/#1.jpg}}{%
+\IfFileExists{images/#1.jpeg}{%
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{images/#1.jpeg}}{%
+  \fcolorbox{red}{yellow!15}{\parbox[c][5.5cm][c]{0.92\linewidth}{\centering\textbf{INSERT IMAGE HERE}\\[4pt]File name: \texttt{images/#1.png}\\[4pt]#3}}}}}
+\caption{#2}
+\end{figure}}
+
+\lstdefinestyle{oracle}{
+  language=SQL,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\bfseries,
+  commentstyle=\itshape,
+  stringstyle=\ttfamily,
+  morekeywords={DECLARE,BEGIN,LOOP,WHILE,ELSIF,FUNCTION,PROCEDURE,RETURN,TRIGGER,PACKAGE,BODY,EACH,ROW,CURSOR,OPEN,CLOSE,FETCH,EXIT,WHEN,ROWTYPE,SEQUENCE,ROLE,GRANT,REVOKE,COMMIT,ROLLBACK,DESC},
+  sensitive=false,
+  breaklines=true,
+  frame=single,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  tabsize=2,
+  aboveskip=8pt,
+  belowskip=8pt
+}
+\lstset{style=oracle}
+
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\small
+
+\IfFileExists{images/logo.png}{\includegraphics[height=2.2cm]{images/logo.png}}{\fcolorbox{red}{yellow!15}{\parbox[c][2.2cm][c]{5cm}{\centering\textbf{INSERT AIUB LOGO}\\ \texttt{images/logo.png}}}}\\[0.3cm]
+
+{\large \textbf{AMERICAN INTERNATIONAL UNIVERSITY-BANGLADESH}}\\[0.1cm]
+{\normalsize Faculty of Science and Technology}\\
+{\normalsize Department of Computer Science}
+
+\vspace{0.8cm}
+
+{\Large \textbf{MIDTERM PROJECT REPORT}}\\[0.6cm]
+{\large \textbf{Student Club Recruitment Management System}}
+
+\vspace{0.7cm}
+
+\begin{flushleft}
+\textbf{Course Name:} Advanced Database Management System\\[0.15cm]
+\textbf{Section:} A\\[0.15cm]
+\textbf{Semester:} Fall 2026-27\\[0.15cm]
+\textbf{Group No.:} 04
+\end{flushleft}
+
+\vspace{0.4cm}
+
+\textbf{Group Members and Contribution}
+
+\vspace{0.2cm}
+
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c c >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Student Name} & \textbf{Student ID} & \textbf{Contribution} & \textbf{Topics} \\
+\midrule
+Mst Nurjahan Akter Anika & 23-54416-3 & \fillhere{XX}\% & \fillhere{Topics} \\
+Sazid Hasan & 23-53956-3 & \fillhere{XX}\% & \fillhere{Topics} \\
+Mahi Anis Prodhan & 23-51660-2 & \fillhere{XX}\% & \fillhere{Topics} \\
+Mamrin Siddiqua & 23-52680-2 & \fillhere{XX}\% & \fillhere{Topics} \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.4cm}
+
+\begin{flushleft}
+\textbf{Supervised by:} \fillhere{Supervisor Name}\\[0.15cm]
+\textbf{Designation:} \fillhere{Designation}\\[0.15cm]
+\textbf{Submission Date:} \fillhere{DD-MM-YYYY}
+\end{flushleft}
+
+\vfill
+
+\begin{tabularx}{\textwidth}{|X|X|X|}
+\hline
+\centering \textbf{Marks Obtained} &
+\centering \textbf{Grade} &
+\centering \textbf{Supervisor's Signature and Date} \tabularnewline
+\hline
+\centering \vspace{0.6cm} & \centering & \centering \tabularnewline
+\hline
+\end{tabularx}
+
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\section{Introduction}
+
+Universities have many student clubs, such as programming, photography, debate, and sports clubs. Clubs help students learn new skills and follow their interests outside the classroom. Every year, each club needs new members.
+
+Today, most clubs recruit members by hand. They post openings on notice boards or social media. Students apply with paper forms or online messages. Results are shared through notices, emails, or spreadsheets. This causes many problems. Applications get lost or repeated. Students do not know if their application was received or what its status is. Club leaders find it hard to track who applied, who was interviewed, and who became a member.
+
+The Student Club Recruitment Management System solves these problems by keeping the whole process in one place. A student can view clubs and positions, apply online, track the application, and see the final status. A club officer can open a recruitment, review applications, schedule interviews, record evaluations, and give membership to selected students. An administrator manages clubs and positions.
+
+With all data in one database, the system reduces paperwork and makes recruitment clear and fair. It also keeps a permanent record of interviews, evaluations, and memberships.
+
+\clearpage
+\section{Project Proposal}
+
+\subsection{Problem Statement}
+
+University club recruitment is still done by hand, through notice boards, social media, and spreadsheets. This leads to:
+\begin{itemize}
+\item lost or repeated applications,
+\item students who do not know their application status,
+\item missing interview and evaluation records,
+\item unclear selection of members, and
+\item no membership history for the club.
+\end{itemize}
+
+\subsection{Proposed Solution}
+
+We propose a database system that manages the full recruitment cycle:
+
+\begin{center}
+\textbf{Club Position $\rightarrow$ Recruitment $\rightarrow$ Application $\rightarrow$ Interview $\rightarrow$ Evaluation $\rightarrow$ Membership}
+\end{center}
+
+The database is designed with an ER diagram, normalized up to 3NF, and built in Oracle using SQL and PL/SQL.
+
+\subsection{Objectives}
+
+\begin{itemize}
+\item Keep all club, position, student, and membership data in one database.
+\item Let clubs announce recruitments with a title, description, and start and end dates.
+\item Allow online applications from students.
+\item Record interviews and evaluations (score, feedback, recommendation) for fair and traceable decisions.
+\item Track memberships with join and expiry dates, and prevent duplicate memberships.
+\item Reduce paperwork and keep students updated on their application status.
+\end{itemize}
+
+\subsection{Users of the System}
+
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3cm} X}
+\toprule
+\textbf{Actor} & \textbf{Main Role} \\
+\midrule
+Student & Registers a profile, views clubs and positions, applies for recruitment, tracks application status, views interview schedule and own membership \\
+Club Officer & Manages club positions, opens and closes recruitments, reviews applications, schedules interviews, updates interview status, records evaluations, and issues memberships \\
+Administrator & Manages clubs and general positions \\
+\bottomrule
+\end{tabularx}
+
+Evaluation scores are visible only to club officers, not to students.
+
+\subsection{Main Features}
+
+\begin{itemize}
+\item \textbf{Club Management:} name, description, status, and multiple contacts.
+\item \textbf{Position Management:} reusable general positions. Each club position has an availability status.
+\item \textbf{Student Management:} ID, name, department, semester, email, and multiple phone numbers.
+\item \textbf{Recruitment and Application Management:} many recruitments for one club position, and many applications from one student.
+\item \textbf{Interview and Evaluation:} one interview for a shortlisted application, and one evaluation for each interview.
+\item \textbf{Membership Management:} many memberships for one student, each linked to one club position.
+\item \textbf{Reports:} basic reports using SQL and PL/SQL queries.
+\end{itemize}
+
+\subsection{Business Rules}
+
+\begin{itemize}
+\item A club has many club positions. Each club position belongs to one club.
+\item A general position can be used in many clubs. Each club position is based on one general position.
+\item A club position can open many recruitments. Each recruitment belongs to one club position.
+\item A student can submit many applications. A recruitment can receive many applications.
+\item An application has at most one interview, because only shortlisted applications are interviewed. Each interview has exactly one evaluation.
+\item A student can have many memberships. Each membership belongs to one student and one club position.
+\item A student cannot get two memberships for the same club position.
+\end{itemize}
+
+\subsection{Proposed Technology}
+
+\begin{itemize}
+\item \textbf{Database:} Oracle Database 10g Express Edition
+\item \textbf{Languages:} SQL and PL/SQL
+\item \textbf{Interface:} designed in Figma for the midterm. It will be built with Java or C\# in the final term.
+\item \textbf{Design Tools:} UML diagrams, ER diagram, and Figma
+\end{itemize}
+
+\subsection{Resources Used}
+
+We used the textbook \emph{Database System Concepts} \cite{korth} for ER modeling, normalization, and SQL concepts. We used the Oracle Database 10g documentation \cite{orasql,orapls} for SQL and PL/SQL syntax. We also followed the course tutorials on ER diagrams, normalization, and UML diagrams \cite{tutorials}.
+
+\subsection{Expected Benefits}
+
+The system gives a faster, paperless recruitment process. It keeps permanent records of interviews, evaluations, and memberships. It also makes membership tracking easy for club leaders and the university.
+
+\clearpage
+\section{Class Diagram, Use Case Diagram and Activity Diagram}
+
+\subsection{Class Diagram}
+
+The class diagram shows the classes, their attributes and methods, and the relationships between them. It has 11 classes: the 9 main entities, plus CLUB_CONTACT and STUDENT_PHONE. These two classes store the multiple contacts of a club and the multiple phone numbers of a student.
+
+\begin{itemize}
+\item One CLUB and one POSITION can each have many CLUB_POSITION records.
+\item One CLUB_POSITION can have many RECRUITMENT and many MEMBERSHIP records.
+\item One RECRUITMENT receives many APPLICATION records.
+\item One STUDENT submits many APPLICATION records and holds many MEMBERSHIP records.
+\item One APPLICATION leads to one INTERVIEW, and one INTERVIEW results in one EVALUATION.
+\end{itemize}
+
+\shot{class-diagram}{Class Diagram of the Student Club Recruitment Management System}{Put the final Class Diagram here (white background is better for print).}
+
+\clearpage
+\subsection{Use Case Diagram}
+
+The system has three actors. Each actor has its own use cases.
+
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3cm} X}
+\toprule
+\textbf{Actor} & \textbf{Use Cases} \\
+\midrule
+Student & Register student profile, View club and positions, Apply for recruitment, Track application status, View interview schedule, View my membership \\
+Club Officer & Manage club positions, Open recruitment, Close recruitment, Review applications, Schedule interview, Update interview status, Record evaluation, Issue membership \\
+Administrator & Manage clubs, Manage positions \\
+\bottomrule
+\end{tabularx}
+
+``Manage clubs'' also covers club contacts. ``Register student profile'' also covers student phone numbers.
+
+\shot{use-case-diagram}{Use Case Diagram}{Put the final Use Case Diagram here.}
+
+\clearpage
+\subsection{Activity Diagram}
+
+The activity diagram shows the main flow of the system in three swimlanes: Student, Club Officer, and Administrator.
+
+\begin{enumerate}
+\item The administrator manages clubs and positions.
+\item The club officer manages club positions and opens a recruitment.
+\item The student registers a profile, views clubs and positions, and applies.
+\item The officer closes the recruitment and reviews the applications.
+\item If the student is not shortlisted, the student tracks the application status and the process ends.
+\item If the student is shortlisted, the officer schedules an interview and the student views the schedule.
+\item The officer updates the interview status and records the evaluation.
+\item If the student is selected, the officer updates the application status and issues a membership. The student views the membership.
+\item If the student is not selected, the officer updates the application status and the process ends.
+\end{enumerate}
+
+\shot{activity-diagram}{Activity Diagram}{Put the final Activity Diagram here.}
+
+\clearpage
+\section{User Interface Planning}
+
+This section shows the planned screens through which end users will use the database. The screens are only designed in Figma at this stage. They will be built with Java or C\# in the final term. A login screen is not included, because application-level login will also be done in the final term. Students cannot see evaluation scores on any screen.
+
+\subsection{Home Page}
+
+\textbf{Purpose:} The user selects a role: Student, Club Officer, or Administrator.\\
+\textbf{Tables used:} none.
+
+\shot{ui-home}{Home Page}{Put the Home Page design here.}
+
+\subsection{Student Registration}
+
+\textbf{Use case:} Register student profile.\\
+\textbf{Tables used:} STUDENT, STUDENT_PHONE.\\
+\textbf{Main content:} First name, last name, department, semester, email, and phone numbers.
+
+\shot{ui-registration}{Student Registration Screen}{Put the Student Registration design here.}
+
+\subsection{Clubs, Positions and Apply}
+
+\textbf{Use cases:} View club and positions, Apply for recruitment.\\
+\textbf{Tables used:} CLUB, POSITION, CLUB_POSITION, RECRUITMENT, APPLICATION.\\
+\textbf{Main content:} A list of clubs, positions, availability, and open recruitments. An application form with student ID and statement.
+
+\shot{ui-clubs-apply}{Clubs, Positions and Apply Screen}{Put the Clubs, Positions and Apply design here.}
+
+\subsection{My Status}
+
+\textbf{Use cases:} Track application status, View interview schedule, View my membership.\\
+\textbf{Tables used:} APPLICATION, INTERVIEW, MEMBERSHIP.\\
+\textbf{Main content:} Application status, interview date and status, and membership details. No evaluation score is shown.
+
+\shot{ui-my-status}{My Status Screen}{Put the My Status design here.}
+
+\subsection{Recruitment Management}
+
+\textbf{Use cases:} Manage club positions, Open recruitment, Close recruitment.\\
+\textbf{Tables used:} CLUB_POSITION, RECRUITMENT.\\
+\textbf{Main content:} A form to open a recruitment, an option to change position availability, and a list of recruitments with a close button.
+
+\shot{ui-recruitment}{Recruitment Management Screen}{Put the Recruitment Management design here.}
+
+\subsection{Applications and Interview}
+
+\textbf{Use cases:} Review applications, Schedule interview, Update interview status.\\
+\textbf{Tables used:} APPLICATION, STUDENT, INTERVIEW.\\
+\textbf{Main content:} A list of applications with shortlist and reject buttons, a form to schedule an interview, and a form to update interview status.
+
+\shot{ui-applications-interview}{Applications and Interview Screen}{Put the Applications and Interview design here.}
+
+\subsection{Evaluation and Membership}
+
+\textbf{Use cases:} Record evaluation, Issue membership.\\
+\textbf{Tables used:} EVALUATION, MEMBERSHIP.\\
+\textbf{Main content:} An evaluation form (score, feedback, recommendation, date) and a membership form (student, club position, join date, expiry date, status).
+
+\shot{ui-evaluation-membership}{Evaluation and Membership Screen}{Put the Evaluation and Membership design here.}
+
+\subsection{Manage Clubs and Positions}
+
+\textbf{Use cases:} Manage clubs, Manage positions.\\
+\textbf{Tables used:} CLUB, CLUB_CONTACT, POSITION.\\
+\textbf{Main content:} Two tabs. The Clubs tab has add, update, and delete options with contacts. The Positions tab has add and update options.
+
+\shot{ui-manage-clubs}{Manage Clubs and Positions Screen}{Put the Manage Clubs and Positions design here.}
+
+\clearpage
+\section{Scenario Description}
+
+A university has different clubs for students. Each club offers different positions, such as President, General Member, Photographer, and others. The system is designed to manage club positions and the recruitment process in an organized way.
+
+Each Club has a unique Club_ID, name, description, contact information, and status. The system stores different position types with a unique Position_ID, name, and description. A club can offer many positions, and the same position type can be available in different clubs. For this reason, the system uses Club_Position to connect a club with a specific position. Each club position has a unique ID and an availability status.
+
+When a club needs new members, it opens a Recruitment for a specific club position. Each recruitment has a unique Recruitment_ID, title, start date, end date, description, and status. A club position can have multiple recruitment campaigns over time. Students can apply for available recruitment opportunities.
+
+The system stores Student information, including Student_ID, name, email, phone number, department, and semester. A student can submit applications for different recruitment opportunities. Each Application has a unique Application_ID, application date, statement, and status. Each application belongs to one student and one recruitment.
+
+After submitting an application, the student goes through an Interview. Each application has one interview. The system stores the Interview_ID, interview date, and interview status. After the interview, an Evaluation is recorded. Each interview has one evaluation. It includes the Evaluation_ID, candidate's score, feedback, recommendation, and evaluation date.
+
+Based on the evaluation, selected students can become members of the club for the position they applied for. The system stores Membership information, such as Membership_ID, join date, expiry date, and membership status. A student can have multiple memberships in different club positions. Each membership belongs to one student and one specific club position.
+
+Overall, this system helps manage student information, club positions, recruitment, applications, interviews, evaluations, and memberships. It keeps all the information organized and makes the club recruitment process easier to manage.
+
+\clearpage
+\section{ER Diagram}
+
+The ER diagram has 9 entities: STUDENT, CLUB, POSITION, CLUB_POSITION, RECRUITMENT, APPLICATION, INTERVIEW, EVALUATION, and MEMBERSHIP.
+
+The diagram uses these notations:
+\begin{itemize}
+\item Rectangle for an entity, and oval for an attribute.
+\item Underlined attribute for a primary key.
+\item Double oval for a multivalued attribute (Contact of CLUB and Phone of STUDENT).
+\item Oval with sub-ovals for a composite attribute (Name of STUDENT).
+\item Diamond for a relationship, with cardinality (1 or M) on each side.
+\item Single or double line for participation.
+\end{itemize}
+
+CLUB and POSITION have a many-to-many relationship. It is resolved by the entity CLUB_POSITION.
+
+\begin{tabularx}{\textwidth}{l l l c}
+\toprule
+\textbf{Relationship} & \textbf{Entity 1} & \textbf{Entity 2} & \textbf{Cardinality} \\
+\midrule
+offers & CLUB & CLUB_POSITION & 1:M \\
+assigned as & POSITION & CLUB_POSITION & 1:M \\
+opens & CLUB_POSITION & RECRUITMENT & 1:M \\
+includes & CLUB_POSITION & MEMBERSHIP & 1:M \\
+holds & STUDENT & MEMBERSHIP & 1:M \\
+submits & STUDENT & APPLICATION & 1:M \\
+receives & RECRUITMENT & APPLICATION & 1:M \\
+leads to & APPLICATION & INTERVIEW & 1:1 \\
+results in & INTERVIEW & EVALUATION & 1:1 \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.3cm}
+Some attribute names are shortened in the tables. For example, Club_Description becomes C_Description, and CP_ID becomes Club_Position_Id.
+
+\shot{er-diagram}{ER Diagram}{Put the final ER Diagram here.}
+
+\clearpage
+\section{Normalization up to 3NF}
+
+\subsection{Method}
+
+We normalize the database relationship by relationship. For each relationship, we start from an unnormalized form (UNF) and move to 3NF.
+
+\begin{itemize}
+\item \textbf{UNF:} all attributes of the two entities are placed together.
+\item \textbf{1NF:} every cell holds one value. Multivalued and composite attributes are removed.
+\item \textbf{2NF:} the table is in 1NF, and no non-key attribute depends on only a part of the primary key. Each entity gets its own table.
+\item \textbf{3NF:} the table is in 2NF, and no non-key attribute depends on another non-key attribute (no transitive dependency).
+\end{itemize}
+
+Foreign keys are marked with (FK). In a 1:M relationship, the foreign key goes to the M side. In a 1:1 relationship, it goes to the child table and is also UNIQUE.
+
+\subsection{Club offers Club_Position}
+
+\textbf{UNF:} Club_Id, Club_Name, C_Description, Club_Status, Contact, Club_Position_Id, CP_Availability
+
+\textbf{1NF:} Contact is a multivalued attribute. A club can have more than one contact, so it cannot stay in the same cell.
+\begin{enumerate}[nosep]
+\item Club_Id, Club_Name, C_Description, Club_Status, Contact, Club_Position_Id, CP_Availability
+\end{enumerate}
+
+\textbf{2NF:} Each entity gets its own table, and Contact moves to a separate table.
+\begin{enumerate}[nosep]
+\item Club_Id, Club_Name, C_Description, Club_Status
+\item Club_Id, Contact
+\item Club_Position_Id, CP_Availability
+\end{enumerate}
+
+\textbf{3NF:} No transitive dependency. The tables stay the same.
+
+\textbf{Tables:}
+\begin{enumerate}[nosep]
+\item Club_Id, Club_Name, C_Description, Club_Status
+\item Club_Id (FK), Contact
+\item Club_Position_Id, CP_Availability, Club_Id (FK)
+\end{enumerate}
+
+\subsection{Club_Position assigned_as Position}
+
+\textbf{UNF:} Club_Position_Id, CP_Availability, Position_Id, Position_Name, P_Description
+
+\textbf{1NF:} No multivalued attribute.
+\begin{enumerate}[nosep]
+\item Club_Position_Id, CP_Availability, Position_Id, Position_Name, P_Description
+\end{enumerate}
+
+\textbf{2NF:} Position details depend only on Position_Id, so they move to their own table.
+\begin{enumerate}[nosep]
+\item Club_Position_Id, CP_Availability
+\item Position_Id, Position_Name, P_Description
+\end{enumerate}
+
+\textbf{3NF:} No transitive dependency. The tables stay the same.
+
+\textbf{Tables:}
+\begin{enumerate}[nosep]
+\item Club_Position_Id, CP_Availability, Position_Id (FK)
+\item Position_Id, Position_Name, P_Description
+\end{enumerate}
+
+\subsection{Membership includes Club_Position}
+
+\textbf{UNF:} Club_Position_Id, CP_Availability, Membership_Id, Join_Date, Expiry_Date, M_Status
+
+\textbf{1NF:} No multivalued attribute.
+\begin{enumerate}[nosep]
+\item Club_Position_Id, CP_Availability, Membership_Id, Join_Date, Expiry_Date, M_Status
+\end{enumerate}
+
+\textbf{2NF:} Membership details do not depend on the club position details, so they are separated.
+\begin{enumerate}[nosep]
+\item Club_Position_Id, CP_Availability
+\item Membership_Id, Join_Date, Expiry_Date, M_Status
+\end{enumerate}
+
+\textbf{3NF:} No transitive dependency. The tables stay the same.
+
+\textbf{Tables:}
+\begin{enumerate}[nosep]
+\item Club_Position_Id, CP_Availability
+\item Membership_Id, Join_Date, Expiry_Date, M_Status, Club_Position_Id (FK)
+\end{enumerate}
+
+\subsection{Club_Position opens Recruitment}
+
+\textbf{UNF:} Club_Position_Id, CP_Availability, Recruitment_Id, Title, Start_Date, End_Date, R_Description, R_Status
+
+\textbf{1NF:} No multivalued attribute.
+\begin{enumerate}[nosep]
+\item Club_Position_Id, CP_Availability, Recruitment_Id, Title, Start_Date, End_Date, R_Description, R_Status
+\end{enumerate}
+
+\textbf{2NF:} Recruitment details depend only on Recruitment_Id, so they move to their own table.
+\begin{enumerate}[nosep]
+\item Club_Position_Id, CP_Availability
+\item Recruitment_Id, Title, Start_Date, End_Date, R_Description, R_Status
+\end{enumerate}
+
+\textbf{3NF:} No transitive dependency. The tables stay the same. Club_Id and Position_Id are not added to RECRUITMENT, because Club_Position_Id already identifies them. Adding them would create the dependency Recruitment_Id $\rightarrow$ Club_Position_Id $\rightarrow$ Club_Id, which breaks 3NF.
+
+\textbf{Tables:}
+\begin{enumerate}[nosep]
+\item Club_Position_Id, CP_Availability
+\item Recruitment_Id, Title, Start_Date, End_Date, R_Description, R_Status, Club_Position_Id (FK)
+\end{enumerate}
+
+\subsection{Student holds Membership}
+
+\textbf{UNF:} Membership_Id, Join_Date, Expiry_Date, M_Status, Student_Id, S_Name, Department, Semester, S_Email, S_Phone
+
+\textbf{1NF:} S_Phone is a multivalued attribute. S_Name is a composite attribute, so it is split into First_Name and Last_Name.
+\begin{enumerate}[nosep]
+\item Membership_Id, Join_Date, Expiry_Date, M_Status, Student_Id, First_Name, Last_Name, Department, Semester, S_Email, S_Phone
+\end{enumerate}
+
+\textbf{2NF:} Student data, phone numbers, and membership data are separated.
+\begin{enumerate}[nosep]
+\item Student_Id, First_Name, Last_Name, Department, Semester, S_Email
+\item Student_Id, S_Phone
+\item Membership_Id, Join_Date, Expiry_Date, M_Status
+\end{enumerate}
+
+\textbf{3NF:} No transitive dependency. The tables stay the same.
+
+\textbf{Tables:}
+\begin{enumerate}[nosep]
+\item Student_Id, First_Name, Last_Name, Department, Semester, S_Email
+\item Student_Id (FK), S_Phone
+\item Membership_Id, Join_Date, Expiry_Date, M_Status, Student_Id (FK)
+\end{enumerate}
+
+\subsection{Recruitment receives Application}
+
+\textbf{UNF:} Recruitment_Id, Title, Start_Date, End_Date, R_Description, R_Status, Application_Id, A_Status, A_Statement, A_Date
+
+\textbf{1NF:} No multivalued attribute.
+\begin{enumerate}[nosep]
+\item Recruitment_Id, Title, Start_Date, End_Date, R_Description, R_Status, Application_Id, A_Status, A_Statement, A_Date
+\end{enumerate}
+
+\textbf{2NF:} Recruitment data and application data are separated.
+\begin{enumerate}[nosep]
+\item Recruitment_Id, Title, Start_Date, End_Date, R_Description, R_Status
+\item Application_Id, A_Status, A_Statement, A_Date
+\end{enumerate}
+
+\textbf{3NF:} No transitive dependency. The tables stay the same.
+
+\textbf{Tables:}
+\begin{enumerate}[nosep]
+\item Recruitment_Id, Title, Start_Date, End_Date, R_Description, R_Status
+\item Application_Id, A_Status, A_Statement, A_Date, Recruitment_Id (FK)
+\end{enumerate}
+
+\subsection{Student submits Application}
+
+\textbf{UNF:} Student_Id, S_Name, Department, Semester, S_Email, S_Phone, Application_Id, A_Status, A_Statement, A_Date
+
+\textbf{1NF:} S_Phone is a multivalued attribute. S_Name is a composite attribute.
+\begin{enumerate}[nosep]
+\item Student_Id, First_Name, Last_Name, Department, Semester, S_Email, S_Phone, Application_Id, A_Status, A_Statement, A_Date
+\end{enumerate}
+
+\textbf{2NF:}
+\begin{enumerate}[nosep]
+\item Student_Id, First_Name, Last_Name, Department, Semester, S_Email
+\item Student_Id, S_Phone
+\item Application_Id, A_Status, A_Statement, A_Date
+\end{enumerate}
+
+\textbf{3NF:} No transitive dependency. The tables stay the same.
+
+\textbf{Tables:}
+\begin{enumerate}[nosep]
+\item Student_Id, First_Name, Last_Name, Department, Semester, S_Email
+\item Student_Id (FK), S_Phone
+\item Application_Id, A_Status, A_Statement, A_Date, Student_Id (FK)
+\end{enumerate}
+
+\subsection{Application leads_to Interview}
+
+\textbf{UNF:} Application_Id, A_Status, A_Statement, A_Date, Interview_Id, I_Date, I_Status
+
+\textbf{1NF:} No multivalued attribute.
+\begin{enumerate}[nosep]
+\item Application_Id, A_Status, A_Statement, A_Date, Interview_Id, I_Date, I_Status
+\end{enumerate}
+
+\textbf{2NF:} Application data and interview data are separated.
+\begin{enumerate}[nosep]
+\item Application_Id, A_Status, A_Statement, A_Date
+\item Interview_Id, I_Date, I_Status
+\end{enumerate}
+
+\textbf{3NF:} No transitive dependency. The tables stay the same.
+
+\textbf{Tables:}
+\begin{enumerate}[nosep]
+\item Application_Id, A_Status, A_Statement, A_Date
+\item Interview_Id, I_Date, I_Status, Application_Id (FK, UNIQUE)
+\end{enumerate}
+
+\subsection{Interview results_in Evaluation}
+
+\textbf{UNF:} Interview_Id, I_Date, I_Status, Evaluation_Id, Score, Feedback, E_Date, Recommendation
+
+\textbf{1NF:} No multivalued attribute.
+\begin{enumerate}[nosep]
+\item Interview_Id, I_Date, I_Status, Evaluation_Id, Score, Feedback, E_Date, Recommendation
+\end{enumerate}
+
+\textbf{2NF:} Interview data and evaluation data are separated.
+\begin{enumerate}[nosep]
+\item Interview_Id, I_Date, I_Status
+\item Evaluation_Id, Score, Feedback, E_Date, Recommendation
+\end{enumerate}
+
+\textbf{3NF:} No transitive dependency. The tables stay the same.
+
+\textbf{Tables:}
+\begin{enumerate}[nosep]
+\item Interview_Id, I_Date, I_Status
+\item Evaluation_Id, Score, Feedback, E_Date, Recommendation, Interview_Id (FK, UNIQUE)
+\end{enumerate}
+
+\clearpage
+\subsection{Temporary Tables}
+
+After all relationships, we get these tables. Some are repeated or incomplete, so we merge them in the next step.
+
+\begin{enumerate}[nosep]
+\item Club_Id, Club_Name, C_Description, Club_Status
+\item Club_Id (FK), Contact
+\item Club_Position_Id, CP_Availability, Club_Id (FK)
+\item Club_Position_Id, CP_Availability, Position_Id (FK)
+\item Position_Id, Position_Name, P_Description
+\item Club_Position_Id, CP_Availability
+\item Membership_Id, Join_Date, Expiry_Date, M_Status, Club_Position_Id (FK)
+\item Recruitment_Id, Title, Start_Date, End_Date, R_Description, R_Status, Club_Position_Id (FK)
+\item Student_Id, First_Name, Last_Name, Department, Semester, S_Email
+\item Student_Id (FK), S_Phone
+\item Membership_Id, Join_Date, Expiry_Date, M_Status, Student_Id (FK)
+\item Application_Id, A_Status, A_Statement, A_Date, Recruitment_Id (FK)
+\item Application_Id, A_Status, A_Statement, A_Date, Student_Id (FK)
+\item Application_Id, A_Status, A_Statement, A_Date
+\item Interview_Id, I_Date, I_Status, Application_Id (FK, UNIQUE)
+\item Interview_Id, I_Date, I_Status
+\item Evaluation_Id, Score, Feedback, E_Date, Recommendation, Interview_Id (FK, UNIQUE)
+\end{enumerate}
+
+Tables 3 and 4 are merged into one CLUB_POSITION table with two foreign keys. Tables 7 and 11 are merged into MEMBERSHIP. Tables 12 and 13 are merged into APPLICATION. Tables 6, 14, and 16 are removed because they are already part of other tables.
+
+\subsection{Functional Dependencies}
+
+A functional dependency (FD) means that one attribute value decides another. For example, Student_Id decides the student's name and department.
+
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.3cm} X}
+\toprule
+\textbf{Table} & \textbf{Functional Dependency} \\
+\midrule
+STUDENT & Student_Id $\rightarrow$ First_Name, Last_Name, Department, Semester, S_Email \\
+CLUB & Club_Id $\rightarrow$ Club_Name, C_Description, Club_Status \\
+POSITION & Position_Id $\rightarrow$ Position_Name, P_Description \\
+CLUB_POSITION & Club_Position_Id $\rightarrow$ CP_Availability, Club_Id, Position_Id \\
+RECRUITMENT & Recruitment_Id $\rightarrow$ Title, Start_Date, End_Date, R_Description, R_Status, Club_Position_Id \\
+APPLICATION & Application_Id $\rightarrow$ A_Status, A_Statement, A_Date, Recruitment_Id, Student_Id \\
+INTERVIEW & Interview_Id $\rightarrow$ I_Date, I_Status, Application_Id \\
+EVALUATION & Evaluation_Id $\rightarrow$ Score, Feedback, E_Date, Recommendation, Interview_Id \\
+MEMBERSHIP & Membership_Id $\rightarrow$ Join_Date, Expiry_Date, M_Status, Club_Position_Id, Student_Id \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.3cm}
+In every table, the left side is a key, so all tables are in 3NF. In INTERVIEW and EVALUATION, the foreign key is also unique, so Application_Id and Interview_Id are candidate keys too. The pair (Student_Id, Club_Position_Id) is also unique in MEMBERSHIP. This stops duplicate memberships.
+
+\subsection{Final Tables}
+
+\begin{tabularx}{\textwidth}{c l X}
+\toprule
+\textbf{No.} & \textbf{Table} & \textbf{Attributes} (primary key underlined) \\
+\midrule
+1 & CLUB & \underline{Club_Id}, Club_Name, C_Description, Club_Status \\
+2 & POSITION & \underline{Position_Id}, Position_Name, P_Description \\
+3 & STUDENT & \underline{Student_Id}, First_Name, Last_Name, Department, Semester, S_Email \\
+4 & CLUB_CONTACT & \underline{Club_Id} (FK), \underline{Contact} \\
+5 & STUDENT_PHONE & \underline{Student_Id} (FK), \underline{S_Phone} \\
+6 & CLUB_POSITION & \underline{Club_Position_Id}, CP_Availability, Club_Id (FK), Position_Id (FK) \\
+7 & MEMBERSHIP & \underline{Membership_Id}, Join_Date, Expiry_Date, M_Status, Club_Position_Id (FK), Student_Id (FK) \\
+8 & RECRUITMENT & \underline{Recruitment_Id}, Title, Start_Date, End_Date, R_Description, R_Status, Club_Position_Id (FK) \\
+9 & APPLICATION & \underline{Application_Id}, A_Status, A_Statement, A_Date, Recruitment_Id (FK), Student_Id (FK) \\
+10 & INTERVIEW & \underline{Interview_Id}, I_Date, I_Status, Application_Id (FK, UNIQUE) \\
+11 & EVALUATION & \underline{Evaluation_Id}, Score, Feedback, E_Date, Recommendation, Interview_Id (FK, UNIQUE) \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Primary Keys and Foreign Keys}
+
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+\textbf{Table} & \textbf{Primary Key} & \textbf{Foreign Key} \\
+\midrule
+CLUB & Club_Id & --- \\
+POSITION & Position_Id & --- \\
+STUDENT & Student_Id & --- \\
+CLUB_CONTACT & (Club_Id, Contact) & Club_Id $\rightarrow$ CLUB \\
+STUDENT_PHONE & (Student_Id, S_Phone) & Student_Id $\rightarrow$ STUDENT \\
+CLUB_POSITION & Club_Position_Id & Club_Id $\rightarrow$ CLUB, Position_Id $\rightarrow$ POSITION \\
+MEMBERSHIP & Membership_Id & Club_Position_Id $\rightarrow$ CLUB_POSITION, Student_Id $\rightarrow$ STUDENT \\
+RECRUITMENT & Recruitment_Id & Club_Position_Id $\rightarrow$ CLUB_POSITION \\
+APPLICATION & Application_Id & Recruitment_Id $\rightarrow$ RECRUITMENT, Student_Id $\rightarrow$ STUDENT \\
+INTERVIEW & Interview_Id & Application_Id $\rightarrow$ APPLICATION \\
+EVALUATION & Evaluation_Id & Interview_Id $\rightarrow$ INTERVIEW \\
+\bottomrule
+\end{tabularx}
+
+\clearpage
+\section{Schema Diagram}
+
+The schema diagram is drawn from the final normalized tables. It shows all 11 tables with their attributes and data types. Primary keys are marked with a key symbol. Foreign keys are shown by lines between tables, and the crow's foot end is on the M side of each relationship.
+
+The diagram uses general data types (for example, varchar and int). In the Oracle tables, these are created with Oracle data types such as NVARCHAR2 and NUMBER.
+
+\shot{schema-diagram}{Schema Diagram}{Put the final Schema Diagram here.}

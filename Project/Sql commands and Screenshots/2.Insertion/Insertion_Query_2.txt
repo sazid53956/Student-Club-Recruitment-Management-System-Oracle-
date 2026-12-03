@@ -1,0 +1,189 @@
+INSERT INTO CLUB VALUES (NULL, 'Programming Club', 'A club for programming enthusiasts', 'Active');
+INSERT INTO CLUB VALUES (NULL, 'Photography Club', 'A club for photography lovers', 'Active');
+INSERT INTO CLUB VALUES (NULL, 'Debate Club', 'A club for public speaking', 'Active');
+INSERT INTO CLUB VALUES (NULL, 'Social Club', 'A club for social workers', 'Active');
+INSERT INTO CLUB VALUES (NULL, 'Sports Club', 'A club for sports lovers', 'Active');
+
+SELECT * FROM CLUB ORDER BY CLUB_ID;
+
+
+
+
+
+INSERT INTO POSITION VALUES (NULL, 'President', 'Leads the club');
+INSERT INTO POSITION VALUES (NULL, 'Head of Recruitment', 'Recruits new members');
+INSERT INTO POSITION VALUES (NULL, 'Photographer', 'Takes photos for different events');
+INSERT INTO POSITION VALUES (NULL, 'Coder', 'Writes code for projects');
+INSERT INTO POSITION VALUES (NULL, 'General Member', 'Participate in club activities');
+INSERT INTO POSITION VALUES (NULL, 'Volunteer', 'Helps in any social work');
+INSERT INTO POSITION VALUES (NULL, 'Football Player', 'Plays football');
+INSERT INTO POSITION VALUES (NULL, 'Researcher', 'Does research');
+INSERT INTO POSITION VALUES (NULL, 'Speaker', 'Speaks in debate');
+
+SELECT * FROM POSITION;
+
+
+
+
+
+INSERT INTO STUDENT VALUES (NULL, 'Anika', 'Ani', 'CSE', 10, 'anika@gmail.com');
+INSERT INTO STUDENT VALUES (NULL, 'Sazid', 'Hasan', 'EEE', 10, 'sazid@gmail.com');
+INSERT INTO STUDENT VALUES (NULL, 'Kabir', 'Akash', 'BBA', 9, 'kabir@gmail.com');
+INSERT INTO STUDENT VALUES (NULL, 'Ishrak', 'Ahmed', 'English', 8, 'ishrak@gmail.com');
+INSERT INTO STUDENT VALUES (NULL, 'Robi', 'Guru', 'Literature', 12, 'robi@gmail.com');
+
+SELECT * FROM STUDENT;
+
+
+
+
+
+
+
+INSERT INTO CLUB_CONTACT VALUES (1, 'programming@club.com');
+INSERT INTO CLUB_CONTACT VALUES (1, 'phelp@club.com');
+INSERT INTO CLUB_CONTACT VALUES (2, 'photography@club.com');
+INSERT INTO CLUB_CONTACT VALUES (3, 'debate@club.com');
+INSERT INTO CLUB_CONTACT VALUES (4, 'social@club.com');
+INSERT INTO CLUB_CONTACT VALUES (4, 'volunteer@club.com');
+INSERT INTO CLUB_CONTACT VALUES (5, 'sports@club.com');
+INSERT INTO CLUB_CONTACT VALUES (5, 'mens@sports.com');
+
+SELECT * FROM CLUB_CONTACT;
+
+
+
+
+
+
+
+
+INSERT INTO STUDENT_PHONE VALUES (1, '01234567890');
+INSERT INTO STUDENT_PHONE VALUES (1, '12345678901');
+INSERT INTO STUDENT_PHONE VALUES (2, '23456789012');
+INSERT INTO STUDENT_PHONE VALUES (2, '34567890123');
+INSERT INTO STUDENT_PHONE VALUES (3, '45678901234');
+INSERT INTO STUDENT_PHONE VALUES (3, '56789012345');
+INSERT INTO STUDENT_PHONE VALUES (4, '67890123456');
+INSERT INTO STUDENT_PHONE VALUES (5, '78901234567');
+INSERT INTO STUDENT_PHONE VALUES (5, '89012345678');
+
+SELECT * FROM STUDENT_PHONE;
+
+
+
+
+
+
+
+INSERT INTO CLUB_POSITION VALUES (NULL, 'Unavailable', 1, 1);
+INSERT INTO CLUB_POSITION VALUES (NULL, 'Unavailable', 2, 1);
+INSERT INTO CLUB_POSITION VALUES (NULL, 'Unavailable', 3, 1);
+INSERT INTO CLUB_POSITION VALUES (NULL, 'Unavailable', 4, 1);
+INSERT INTO CLUB_POSITION VALUES (NULL, 'Unavailable', 5, 1);
+INSERT INTO CLUB_POSITION VALUES (NULL, 'Unavailable', 1, 2);
+INSERT INTO CLUB_POSITION VALUES (NULL, 'Unavailable', 2, 2);
+INSERT INTO CLUB_POSITION VALUES (NULL, 'Unavailable', 3, 2);
+INSERT INTO CLUB_POSITION VALUES (NULL, 'Available', 2, 3);
+INSERT INTO CLUB_POSITION VALUES (NULL, 'Available', 1, 4);
+INSERT INTO CLUB_POSITION VALUES (NULL, 'Available', 3, 5);
+INSERT INTO CLUB_POSITION VALUES (NULL, 'Available', 4, 5);
+INSERT INTO CLUB_POSITION VALUES (NULL, 'Available', 5, 7);
+INSERT INTO CLUB_POSITION VALUES (NULL, 'Unavailable', 3, 8);
+INSERT INTO CLUB_POSITION VALUES (NULL, 'Available', 3, 9);
+INSERT INTO CLUB_POSITION VALUES (NULL, 'Available', 4, 6);
+
+SELECT * FROM CLUB_POSITION ORDER BY CLUB_POSITION_ID;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO MEMBERSHIP VALUES (NULL, TO_DATE('2026-01-10','YYYY-MM-DD'), TO_DATE('2027-01-10','YYYY-MM-DD'), 'Active', 1, 1);
+INSERT INTO MEMBERSHIP VALUES (NULL, TO_DATE('2026-02-15','YYYY-MM-DD'), TO_DATE('2027-02-15','YYYY-MM-DD'), 'Active', 2, 1);
+INSERT INTO MEMBERSHIP VALUES (NULL, TO_DATE('2026-01-20','YYYY-MM-DD'), TO_DATE('2027-01-20','YYYY-MM-DD'), 'Active', 3, 2);
+INSERT INTO MEMBERSHIP VALUES (NULL, TO_DATE('2026-03-01','YYYY-MM-DD'), TO_DATE('2027-03-01','YYYY-MM-DD'), 'Active', 4, 3);
+INSERT INTO MEMBERSHIP VALUES (NULL, TO_DATE('2026-02-05','YYYY-MM-DD'), TO_DATE('2027-02-05','YYYY-MM-DD'), 'Active', 5, 4);
+
+SELECT * FROM MEMBERSHIP ORDER BY MEMBERSHIP_ID;
+
+
+
+
+
+
+
+INSERT INTO RECRUITMENT VALUES (NULL, 'Coder Recruitment', TO_DATE('2026-11-01','YYYY-MM-DD'), TO_DATE('2026-11-30','YYYY-MM-DD'), 'Recruitment for coders', 'Open', 10);
+
+INSERT INTO RECRUITMENT VALUES (NULL, 'Photographer Recruitment', TO_DATE('2026-11-15','YYYY-MM-DD'), TO_DATE('2026-12-25','YYYY-MM-DD'), 'Recruitment for photographers', 'Open', 9);
+
+INSERT INTO RECRUITMENT VALUES (NULL, 'Football Player Recruitment', TO_DATE('2026-11-18','YYYY-MM-DD'), TO_DATE('2026-12-30','YYYY-MM-DD'), 'Recruitment for football player', 'Open', 13);
+
+INSERT INTO RECRUITMENT VALUES (NULL, 'Social Volunteer Recruitment', TO_DATE('2026-11-20','YYYY-MM-DD'), TO_DATE('2027-01-20','YYYY-MM-DD'), 'Recruitment for social club president', 'Open', 16);
+
+INSERT INTO RECRUITMENT VALUES (NULL, 'Researcher Recruitment', TO_DATE('2026-10-12','YYYY-MM-DD'), TO_DATE('2026-10-30','YYYY-MM-DD'), 'Recruitment for debate club members', 'Closed', 14);
+
+SELECT * FROM RECRUITMENT ORDER BY RECRUITMENT_ID;
+
+
+
+
+
+
+
+
+
+
+
+INSERT INTO APPLICATION VALUES (NULL, 'Approved', 'I have programming knowledge and experience in coding.', TO_DATE('2026-11-10','YYYY-MM-DD'), 1, 2);
+INSERT INTO APPLICATION VALUES (NULL, 'Approved', 'I have photography skills and enjoy capturing different events.', TO_DATE('2026-11-17','YYYY-MM-DD'), 2, 1);
+INSERT INTO APPLICATION VALUES (NULL, 'Approved', 'I have good football skills and experience playing in a team.', TO_DATE('2026-11-18','YYYY-MM-DD'), 3, 2);
+INSERT INTO APPLICATION VALUES (NULL, 'Pending', 'I am interested in social work and helping people.', TO_DATE('2026-11-20','YYYY-MM-DD'), 4, 3);
+INSERT INTO APPLICATION VALUES (NULL, 'Approved', 'I enjoy research and have an interest in exploring new topics.', TO_DATE('2026-10-20','YYYY-MM-DD'), 5, 4);
+INSERT INTO APPLICATION VALUES (NULL, 'Pending', 'I have coding skills and want to contribute to programming projects.', TO_DATE('2026-11-15','YYYY-MM-DD'), 1, 1);
+INSERT INTO APPLICATION VALUES (NULL, 'Approved', 'I am interested in research and enjoy learning new things.', TO_DATE('2026-10-22','YYYY-MM-DD'), 5, 3);
+
+SELECT * FROM APPLICATION ORDER BY APPLICATION_ID;
+
+
+
+
+
+
+
+
+
+INSERT INTO INTERVIEW VALUES (NULL, TO_DATE('2026-11-19','YYYY-MM-DD'), 'Completed', 1);
+INSERT INTO INTERVIEW VALUES (NULL, TO_DATE('2026-11-20','YYYY-MM-DD'), 'Completed', 2);
+INSERT INTO INTERVIEW VALUES (NULL, TO_DATE('2026-11-20','YYYY-MM-DD'), 'Completed', 3);
+INSERT INTO INTERVIEW VALUES (NULL, TO_DATE('2026-10-25','YYYY-MM-DD'), 'Completed', 5);
+INSERT INTO INTERVIEW VALUES (NULL, TO_DATE('2026-10-28','YYYY-MM-DD'), 'Completed', 7);
+
+SELECT * FROM INTERVIEW ORDER BY INTERVIEW_ID;
+
+
+
+
+
+
+
+INSERT INTO EVALUATION VALUES (NULL,  85.00, 'Good programming knowledge and problem-solving skills.', TO_DATE('2026-11-19','YYYY-MM-DD'), 'Recommended', 1);
+INSERT INTO EVALUATION VALUES (NULL, 92.50, 'Good photography skills and creativity.', TO_DATE('2026-11-20','YYYY-MM-DD'), 'Selected', 2);
+INSERT INTO EVALUATION VALUES (NULL, 90.00, 'Strong football skills and teamwork.', TO_DATE('2026-11-20','YYYY-MM-DD'), 'Selected', 3);
+INSERT INTO EVALUATION VALUES (NULL, 81.50, 'Good research knowledge and analytical skills.', TO_DATE('2026-10-25','YYYY-MM-DD'), 'Recommended', 4);
+INSERT INTO EVALUATION VALUES (NULL, 57.50, 'Not so good research ability and analytical thinking.', TO_DATE('2026-10-28','YYYY-MM-DD'), 'Rejected', 5);
+
+SELECT * FROM EVALUATION;
+
+
+

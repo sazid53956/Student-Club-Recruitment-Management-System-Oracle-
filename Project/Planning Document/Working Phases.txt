@@ -1,0 +1,108 @@
+Phase 1 — Database Design Finalization
+done
+
+কাজ:
+- Scenario Description final করা।
+- ER Diagram final করা।
+- Entity, Attribute, PK, Relationship, Cardinality ও Participation যাচাই।
+- ER Diagram-এর সঙ্গে Scenario-এর consistency নিশ্চিত করা।
+Output: Final Scenario + Final ER Diagram
+
+Phase 2 — Normalization
+DONE
+
+কাজ:
+- ER Diagram থেকে প্রয়োজনীয় Relation/Table বের করা।
+- প্রতিটি Table-এর Functional Dependency নির্ধারণ করা।
+- 1NF, 2NF এবং 3NF পর্যন্ত Normalize করা।
+- প্রতিটি ধাপের কারণ ও পরিবর্তন দেখানো।
+- Final Table List এবং PK/FK নির্ধারণ করা।
+Output: Complete Normalization (1NF → 2NF → 3NF)
+
+Phase 3 — Schema Diagram
+DONE
+
+কাজ:
+- Normalization-এর Final Tables ব্যবহার করে Schema Diagram আঁকা।
+- Primary Key ও Foreign Key দেখানো।
+- Table-গুলোর মধ্যে Relationship দেখানো।
+- Schema Diagram যেন Normalized Tables-এর সঙ্গে মিলে যায়, তা যাচাই করা।
+Output: Final Schema Diagram
+
+Phase 4 — SQL Table Creation
+DONE
+
+কাজ:
+- Oracle 10g-এ প্রয়োজনীয় User তৈরি করা।
+- User, Role ও Privileges সেট করা।
+- সব Table Create করা।
+- Primary Key, Foreign Key এবং অন্যান্য প্রয়োজনীয় Constraints দেওয়া।
+- প্রতিটি Primary Key-এর জন্য Sequence তৈরি করা।
+- DESC Command দিয়ে Table Structure-এর Screenshot নেওয়া।
+Output: All Tables + Constraints + Sequences + Screenshots
+
+Phase 5 — Data Insertion
+DONE
+
+কাজ:
+- প্রতিটি Table-এ কমপক্ষে ৫টি করে Row Insert করা।
+- Foreign Key অনুযায়ী সঠিক Insertion Order অনুসরণ করা।
+- Insert করা Data যাচাই করা।
+- প্রতিটি Table-এর Data Screenshot নেওয়া।
+Output: Complete Sample Data + Screenshots
+
+Phase 6 — SQL Query Writing
+Not started
+
+কাজ:
+Guideline অনুযায়ী লিখতে হবে:
+- 2 Single-row Functions
+- 2 Group Functions
+- 2 Subqueries
+- 2 Joins
+প্রতিটি Query-এর Question, SQL Code এবং Result Screenshot রাখতে হবে।
+
+Output: ৮টি SQL Query with Results
+
+Phase 7 — PL/SQL
+Not started
+
+Basic PL/SQL:
+- 2 Variables
+- 2 Operators
+- 2 Single-row Functions
+- 2 Group Functions
+- 2 Loops
+- 2 Conditional Statements
+- 2 Subqueries
+- 2 Joins
+Advanced PL/SQL:
+- 2 Stored Functions
+- 2 Stored Procedures
+- 2 Table-based Records
+- 2 Explicit Cursors
+- 2 Cursor-based Records
+- 2 Row-level Triggers
+- 2 Statement-level Triggers
+- 2 Packages
+সব PL/SQL Code-এর শুরুতে Project Name, Semester, Course Name ও Section উল্লেখ করে Comment দিতে হবে।
+
+Output: Required PL/SQL Codes + Screenshots
+
+Phase 8 — UML, UI, Report & Viva
+Not started
+
+কাজ:
+- Class Diagram
+- Use Case Diagram
+- Activity Diagram
+- User Interface Planning
+- Introduction
+- Project Proposal
+- Conclusion ও Future Work
+- Cover Page এবং Contents
+- সব Screenshot ও Diagram সাজানো।
+- Page Number ও Formatting ঠিক করা।
+- PDF তৈরি করা।
+- ১৫ মিনিটের Project Demo এবং Individual Viva প্রস্তুতি।
+Output: Complete Project Report (PDF) + Demo/Viva Preparation

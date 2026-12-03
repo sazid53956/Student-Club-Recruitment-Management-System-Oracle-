@@ -1,0 +1,513 @@
+## Stored Function 
+
+Question 1) Write a PL/SQL block to create a stored function that returns the total number of applications submitted by a particular student.
+
+PL/SQL:
+
+/*
+Project: Student Club Recruitment Management System
+Semester: Fall 2026 - 27
+Course: Advanced Database Management System
+Section: A
+*/
+
+CREATE OR REPLACE FUNCTION GET_STUDENT_APPLICATIONS(p_student_id NUMBER)
+RETURN NUMBER
+IS
+v_total NUMBER;
+BEGIN
+SELECT COUNT(*) INTO v_total
+FROM APPLICATION
+WHERE STUDENT_ID = p_student_id;
+
+RETURN v_total;
+END;
+/
+
+-- Test
+DECLARE
+v_total NUMBER;
+BEGIN
+v_total := GET_STUDENT_APPLICATIONS(:student_id);
+DBMS_OUTPUT.PUT_LINE('Total Applications: ' || v_total);
+END;
+/
+
+Question 2) Write a PL/SQL block to create a stored function that returns the average evaluation score of a particular student.
+
+PL/SQL:
+
+/*
+Project: Student Club Recruitment Management System
+Semester: Fall 2026 - 27
+Course: Advanced Database Management System
+Section: A
+*/
+
+CREATE OR REPLACE FUNCTION GET_STUDENT_AVG_SCORE(p_student_id NUMBER)
+RETURN NUMBER
+IS
+v_avg_score NUMBER;
+BEGIN
+SELECT NVL(AVG(E.SCORE), 0) INTO v_avg_score
+FROM APPLICATION A
+JOIN INTERVIEW I ON A.APPLICATION_ID = I.APPLICATION_ID
+JOIN EVALUATION E ON I.INTERVIEW_ID = E.INTERVIEW_ID
+WHERE A.STUDENT_ID = p_student_id;
+
+RETURN v_avg_score;
+END;
+/
+
+-- Test 
+DECLARE
+v_avg_score NUMBER;
+BEGIN
+v_avg_score := GET_STUDENT_AVG_SCORE(:student_id);
+DBMS_OUTPUT.PUT_LINE('Average Evaluation Score: ' || v_avg_score);
+END;
+/
+
+## Stored Procedure
+
+Question 3) Write a PL/SQL block to create a stored procedure that updates the status of a particular application.
+
+PL/SQL:
+
+/*
+Project: Student Club Recruitment Management System
+Semester: Fall 2026 - 27
+Course: Advanced Database Management System
+Section: A
+*/
+
+CREATE OR REPLACE PROCEDURE UPDATE_APPLICATION_STATUS(p_application_id NUMBER, p_new_status VARCHAR2)
+IS
+BEGIN
+UPDATE APPLICATION
+SET A_STATUS = p_new_status
+WHERE APPLICATION_ID = p_application_id;
+
+IF SQL%ROWCOUNT > 0 THEN
+DBMS_OUTPUT.PUT_LINE('Application Status Updated Successfully');
+ELSE
+DBMS_OUTPUT.PUT_LINE('Application Not Found');
+END IF;
+END;
+/
+
+-- test
+BEGIN
+UPDATE_APPLICATION_STATUS(:application_id, :new_status);
+END;
+/
+
+Question 4) Write a PL/SQL block to create a stored procedure that displays the full name and department of a particular student.
+
+PL/SQL:
+
+/*
+Project: Student Club Recruitment Management System
+Semester: Fall 2026 - 27
+Course: Advanced Database Management System
+Section: A
+*/
+
+CREATE OR REPLACE PROCEDURE DISPLAY_STUDENT_INFO(p_student_id NUMBER)
+IS
+v_first_name STUDENT.FIRST_NAME%TYPE;
+v_last_name STUDENT.LAST_NAME%TYPE;
+v_department STUDENT.DEPARTMENT%TYPE;
+BEGIN
+SELECT FIRST_NAME, LAST_NAME, DEPARTMENT
+INTO v_first_name, v_last_name, v_department
+FROM STUDENT
+WHERE STUDENT_ID = p_student_id;
+
+DBMS_OUTPUT.PUT_LINE('Student Name: ' || v_first_name || ' ' || v_last_name);
+DBMS_OUTPUT.PUT_LINE('Department: ' || v_department);
+END;
+/
+
+-- Test
+BEGIN
+DISPLAY_STUDENT_INFO(:student_id);
+END;
+/
+
+## Table-Based Record
+
+Question 5) Write a PL/SQL block to declare a table-based record that stores and displays the information of a particular student.
+
+PL/SQL:
+
+/*
+Project: Student Club Recruitment Management System
+Semester: Fall 2026 - 27
+Course: Advanced Database Management System
+Section: A
+*/
+
+DECLARE
+v_student STUDENT%ROWTYPE;
+BEGIN
+SELECT * INTO v_student
+FROM STUDENT
+WHERE STUDENT_ID = :student_id;
+
+DBMS_OUTPUT.PUT_LINE('Student ID: ' || v_student.STUDENT_ID);
+DBMS_OUTPUT.PUT_LINE('Student Name: ' || v_student.FIRST_NAME || ' ' || v_student.LAST_NAME);
+DBMS_OUTPUT.PUT_LINE('Department: ' || v_student.DEPARTMENT);
+DBMS_OUTPUT.PUT_LINE('Semester: ' || v_student.SEMESTER);
+END;
+/
+
+Question 6) Write a PL/SQL block to declare a table-based record that stores and displays the information of a particular evaluation.
+
+PL/SQL:
+
+/*
+Project: Student Club Recruitment Management System
+Semester: Fall 2026 - 27
+Course: Advanced Database Management System
+Section: A
+*/
+
+DECLARE
+v_evaluation EVALUATION%ROWTYPE;
+BEGIN
+SELECT * INTO v_evaluation
+FROM EVALUATION
+WHERE EVALUATION_ID = :evaluation_id;
+
+DBMS_OUTPUT.PUT_LINE('Evaluation ID: ' || v_evaluation.EVALUATION_ID);
+DBMS_OUTPUT.PUT_LINE('Score: ' || v_evaluation.SCORE);
+DBMS_OUTPUT.PUT_LINE('Feedback: ' || v_evaluation.FEEDBACK);
+DBMS_OUTPUT.PUT_LINE('Recommendation: ' || v_evaluation.RECOMMENDATION);
+END;
+/
+
+## Explicit Cursor
+
+Question 7) Write a PL/SQL block to declare an explicit cursor that displays all application IDs and their statuses.
+
+PL/SQL:
+
+/*
+Project: Student Club Recruitment Management System
+Semester: Fall 2026 - 27
+Course: Advanced Database Management System
+Section: A
+*/
+
+DECLARE
+CURSOR app_cursor IS
+SELECT APPLICATION_ID, A_STATUS
+FROM APPLICATION;
+
+v_application_id NUMBER;
+v_status APPLICATION.A_STATUS%TYPE;
+BEGIN
+OPEN app_cursor;
+
+LOOP
+FETCH app_cursor INTO v_application_id, v_status;
+EXIT WHEN app_cursor%NOTFOUND;
+
+DBMS_OUTPUT.PUT_LINE('Application ID: ' || v_application_id || ' Status: ' || v_status);
+END LOOP;
+
+CLOSE app_cursor;
+END;
+/
+
+Question 8) Write a PL/SQL block to declare an explicit cursor that displays all evaluation IDs and their scores.
+
+PL/SQL:
+
+/*
+Project: Student Club Recruitment Management System
+Semester: Fall 2026 - 27
+Course: Advanced Database Management System
+Section: A
+*/
+
+DECLARE
+CURSOR evaluation_cursor IS
+SELECT EVALUATION_ID, SCORE
+FROM EVALUATION;
+
+v_evaluation_id NUMBER;
+v_score NUMBER;
+BEGIN
+OPEN evaluation_cursor;
+
+LOOP
+FETCH evaluation_cursor INTO v_evaluation_id, v_score;
+EXIT WHEN evaluation_cursor%NOTFOUND;
+
+DBMS_OUTPUT.PUT_LINE('Evaluation ID: ' || v_evaluation_id || ' Score: ' || v_score);
+END LOOP;
+
+CLOSE evaluation_cursor;
+END;
+/
+
+## Cursor-Based Record
+
+Question 9) Write a PL/SQL block to declare a cursor-based record that displays the names of all students.
+
+PL/SQL:
+
+/*
+Project: Student Club Recruitment Management System
+Semester: Fall 2026 - 27
+Course: Advanced Database Management System
+Section: A
+*/
+
+DECLARE
+CURSOR student_cursor IS
+SELECT STUDENT_ID, FIRST_NAME, LAST_NAME
+FROM STUDENT;
+
+v_student student_cursor%ROWTYPE;
+BEGIN
+OPEN student_cursor;
+
+LOOP
+FETCH student_cursor INTO v_student;
+EXIT WHEN student_cursor%NOTFOUND;
+
+DBMS_OUTPUT.PUT_LINE('Student ID: ' || v_student.STUDENT_ID || ' Name: ' || v_student.FIRST_NAME || ' ' || v_student.LAST_NAME);
+END LOOP;
+
+CLOSE student_cursor;
+END;
+/
+
+Question 10) Write a PL/SQL block to declare a cursor-based record that displays all evaluation IDs and their recommendations.
+
+PL/SQL:
+
+/*
+Project: Student Club Recruitment Management System
+Semester: Fall 2026 - 27
+Course: Advanced Database Management System
+Section: A
+*/
+
+DECLARE
+CURSOR evaluation_cursor IS
+SELECT EVALUATION_ID, RECOMMENDATION
+FROM EVALUATION;
+
+v_evaluation evaluation_cursor%ROWTYPE;
+BEGIN
+OPEN evaluation_cursor;
+
+LOOP
+FETCH evaluation_cursor INTO v_evaluation;
+EXIT WHEN evaluation_cursor%NOTFOUND;
+
+DBMS_OUTPUT.PUT_LINE('Evaluation ID: ' || v_evaluation.EVALUATION_ID || ' Recommendation: ' || v_evaluation.RECOMMENDATION);
+END LOOP;
+
+CLOSE evaluation_cursor;
+END;
+/
+
+## Row-Level Trigger
+
+Question 11) Write a PL/SQL block to create a row-level trigger that prevents negative evaluation scores from being inserted.
+
+PL/SQL:
+
+/*
+Project: Student Club Recruitment Management System
+Semester: Fall 2026 - 27
+Course: Advanced Database Management System
+Section: A
+*/
+
+CREATE OR REPLACE TRIGGER CHECK_EVALUATION_SCORE
+BEFORE INSERT ON EVALUATION
+FOR EACH ROW
+BEGIN
+IF :NEW.SCORE < 0 THEN
+RAISE_APPLICATION_ERROR(-20001, 'Evaluation Score Cannot Be Negative');
+END IF;
+END;
+/
+
+Question 12) Write a PL/SQL block to create a row-level trigger that prevents an application from being inserted without an application date.
+
+PL/SQL:
+
+/*
+Project: Student Club Recruitment Management System
+Semester: Fall 2026 - 27
+Course: Advanced Database Management System
+Section: A
+*/
+
+CREATE OR REPLACE TRIGGER CHECK_APPLICATION_DATE
+BEFORE INSERT ON APPLICATION
+FOR EACH ROW
+BEGIN
+IF :NEW.A_DATE IS NULL THEN
+RAISE_APPLICATION_ERROR(-20002, 'Application Date Cannot Be Empty');
+END IF;
+END;
+/
+
+## Statement-Level Trigger
+
+Question 13) Write a PL/SQL block to create a statement-level trigger that displays a message after new applications are inserted.
+
+PL/SQL:
+
+/*
+Project: Student Club Recruitment Management System
+Semester: Fall 2026 - 27
+Course: Advanced Database Management System
+Section: A
+*/
+
+CREATE OR REPLACE TRIGGER AFTER_APPLICATION_INSERT
+AFTER INSERT ON APPLICATION
+BEGIN
+DBMS_OUTPUT.PUT_LINE('New Application Insertion Completed');
+END;
+/
+
+Question 14) Write a PL/SQL block to create a statement-level trigger that displays a message after evaluation records are updated.
+
+PL/SQL:
+
+/*
+Project: Student Club Recruitment Management System
+Semester: Fall 2026 - 27
+Course: Advanced Database Management System
+Section: A
+*/
+
+CREATE OR REPLACE TRIGGER AFTER_EVALUATION_UPDATE
+AFTER UPDATE ON EVALUATION
+BEGIN
+DBMS_OUTPUT.PUT_LINE('Evaluation Records Updated Successfully');
+END;
+/
+
+## Package
+
+Question 15) Write a PL/SQL block to create a package that contains a function to count a student's applications and a procedure to display the student's information.
+
+PL/SQL:
+
+/*
+Project: Student Club Recruitment Management System
+Semester: Fall 2026 - 27
+Course: Advanced Database Management System
+Section: A
+*/
+
+CREATE OR REPLACE PACKAGE STUDENT_PACKAGE IS
+FUNCTION COUNT_APPLICATIONS(p_student_id NUMBER) RETURN NUMBER;
+PROCEDURE DISPLAY_STUDENT(p_student_id NUMBER);
+END STUDENT_PACKAGE;
+/
+
+-- Body
+CREATE OR REPLACE PACKAGE BODY STUDENT_PACKAGE IS
+
+FUNCTION COUNT_APPLICATIONS(p_student_id NUMBER)
+RETURN NUMBER
+IS
+v_total NUMBER;
+BEGIN
+SELECT COUNT(*) INTO v_total
+FROM APPLICATION
+WHERE STUDENT_ID = p_student_id;
+
+RETURN v_total;
+END;
+
+PROCEDURE DISPLAY_STUDENT(p_student_id NUMBER)
+IS
+v_first_name STUDENT.FIRST_NAME%TYPE;
+v_last_name STUDENT.LAST_NAME%TYPE;
+BEGIN
+SELECT FIRST_NAME, LAST_NAME
+INTO v_first_name, v_last_name
+FROM STUDENT
+WHERE STUDENT_ID = p_student_id;
+
+DBMS_OUTPUT.PUT_LINE('Student Name: ' || v_first_name || ' ' || v_last_name);
+END;
+
+END STUDENT_PACKAGE;
+/
+
+-- Test
+BEGIN
+DBMS_OUTPUT.PUT_LINE('Total Applications: ' || STUDENT_PACKAGE.COUNT_APPLICATIONS(:student_id));
+STUDENT_PACKAGE.DISPLAY_STUDENT(:student_id);
+END;
+/
+
+Question 16) Write a PL/SQL block to create a package that contains a function to return an evaluation score and a procedure to display evaluation information.
+
+PL/SQL:
+
+/*
+Project: Student Club Recruitment Management System
+Semester: Fall 2026 - 27
+Course: Advanced Database Management System
+Section: A
+*/
+
+CREATE OR REPLACE PACKAGE EVALUATION_PACKAGE IS
+FUNCTION GET_SCORE(p_evaluation_id NUMBER) RETURN NUMBER;
+PROCEDURE DISPLAY_EVALUATION(p_evaluation_id NUMBER);
+END EVALUATION_PACKAGE;
+/
+
+-- Body
+CREATE OR REPLACE PACKAGE BODY EVALUATION_PACKAGE IS
+
+FUNCTION GET_SCORE(p_evaluation_id NUMBER)
+RETURN NUMBER
+IS
+v_score NUMBER;
+BEGIN
+SELECT SCORE INTO v_score
+FROM EVALUATION
+WHERE EVALUATION_ID = p_evaluation_id;
+
+RETURN v_score;
+END;
+
+PROCEDURE DISPLAY_EVALUATION(p_evaluation_id NUMBER)
+IS
+v_score EVALUATION.SCORE%TYPE;
+v_feedback EVALUATION.FEEDBACK%TYPE;
+BEGIN
+SELECT SCORE, FEEDBACK
+INTO v_score, v_feedback
+FROM EVALUATION
+WHERE EVALUATION_ID = p_evaluation_id;
+
+DBMS_OUTPUT.PUT_LINE('Evaluation Score: ' || v_score);
+DBMS_OUTPUT.PUT_LINE('Feedback: ' || v_feedback);
+END;
+
+END EVALUATION_PACKAGE;
+/
+
+-- Test
+BEGIN
+DBMS_OUTPUT.PUT_LINE('Score: ' || EVALUATION_PACKAGE.GET_SCORE(:evaluation_id));
+EVALUATION_PACKAGE.DISPLAY_EVALUATION(:evaluation_id);
+END;
+/

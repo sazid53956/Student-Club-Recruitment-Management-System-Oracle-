@@ -1,0 +1,60 @@
+Question 1) Write an SQL query to display the full names of all students by combining their first names and last names into a single column.
+
+SQL:
+SELECT FIRST_NAME || ' ' || LAST_NAME AS FULL_NAME
+FROM STUDENT;
+
+Question 2) Write an SQL query to display the first names of all students along with the length of each first name.
+
+SQL:
+SELECT FIRST_NAME, LENGTH(FIRST_NAME) AS NAME_LENGTH
+FROM STUDENT;
+
+Question 3) Write an SQL query to find the highest evaluation score obtained by the applicants in the Student Club Recruitment Management System.
+
+SQL:
+SELECT MAX(SCORE) AS HIGHEST_SCORE
+FROM EVALUATION;
+
+Question 4) Write an SQL query to count the total number of applications submitted by each student.
+
+SQL:
+SELECT STUDENT_ID, COUNT(APPLICATION_ID) AS TOTAL_APPLICATIONS
+FROM APPLICATION
+GROUP BY STUDENT_ID;
+
+Question 5) Write an SQL query to display the evaluation details that is higher than the average evaluation score.
+
+SQL: 
+SELECT * FROM EVALUATION
+WHERE SCORE > (SELECT AVG(SCORE) FROM EVALUATION);
+
+Question 6) Write an SQL query to display the recruitment details of the recruitment having the earliest start date.
+
+SQL:
+SELECT * FROM RECRUITMENT
+WHERE START_DATE = (SELECT MIN(START_DATE) FROM RECRUITMENT);
+
+Question 7) Write an SQL query to display the names of students along with their membership status and corresponding position names.
+
+SQL:
+SELECT S.FIRST_NAME, S.LAST_NAME, M.M_STATUS, P.POSITION_NAME
+FROM STUDENT S
+JOIN MEMBERSHIP M
+ON S.STUDENT_ID = M.STUDENT_ID
+JOIN CLUB_POSITION CP
+ON M.CLUB_POSITION_ID = CP.CLUB_POSITION_ID
+JOIN POSITION P
+ON CP.POSITION_ID = P.POSITION_ID;
+
+Question 8) Write an SQL query to display the recruitment title along with the corresponding club name and position name.
+
+SQL:
+SELECT R.TITLE, C.CLUB_NAME, P.POSITION_NAME, R.R_STATUS
+FROM RECRUITMENT R
+JOIN CLUB_POSITION CP
+ON R.CLUB_POSITION_ID = CP.CLUB_POSITION_ID
+JOIN CLUB C
+ON CP.CLUB_ID = C.CLUB_ID
+JOIN POSITION P
+ON CP.POSITION_ID = P.POSITION_ID;
